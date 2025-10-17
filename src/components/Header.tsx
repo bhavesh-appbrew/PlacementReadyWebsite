@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ChevronDown, BookOpen, Users, Award, Phone } from 'lucide-react'
+import { trackEvent } from '@/lib/analytics'
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -195,6 +196,10 @@ const Header = () => {
           >
             <button
               onClick={() => {
+                // Track consultation click from header
+                trackEvent.consultationClick('header');
+                trackEvent.whatsappClick('consultation', 'header');
+                
                 const message = `Hi, I want to schedule a consultation for placement readiness programs`;
                 const whatsappUrl = `https://wa.me/919915378881?text=${encodeURIComponent(message)}`;
                 window.open(whatsappUrl, '_blank');
@@ -324,6 +329,10 @@ const Header = () => {
                 <div className="pt-4 border-t border-gray-100">
                   <button
                     onClick={() => {
+                      // Track consultation click from mobile menu
+                      trackEvent.consultationClick('mobile_menu');
+                      trackEvent.whatsappClick('consultation', 'mobile_menu');
+                      
                       const message = `Hi, I want to schedule a consultation for placement readiness programs`;
                       const whatsappUrl = `https://wa.me/919915378881?text=${encodeURIComponent(message)}`;
                       window.open(whatsappUrl, '_blank');

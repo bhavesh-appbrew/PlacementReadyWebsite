@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { trackEvent } from '@/lib/analytics'
 import { 
   Code2, 
   Brain, 
@@ -351,6 +352,10 @@ const Programs = () => {
                         <div className="pt-4 border-t border-gray-100 space-y-3">
                           <button 
                             onClick={() => {
+                              // Track enrollment click
+                              trackEvent.enrollmentClick(course.title);
+                              trackEvent.whatsappClick('enrollment', course.title);
+                              
                               const message = `I want to enroll in ${course.title}`;
                               const whatsappUrl = `https://wa.me/919915378881?text=${encodeURIComponent(message)}`;
                               window.open(whatsappUrl, '_blank');
@@ -463,6 +468,10 @@ const Programs = () => {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <button
                     onClick={() => {
+                      // Track college program click
+                      trackEvent.enrollmentClick('PRSE College Partnership Program');
+                      trackEvent.whatsappClick('college_demo', 'PRSE College Partnership Program');
+                      
                       const message = `I want to enroll in PRSE College Partnership Program`;
                       const whatsappUrl = `https://wa.me/919915378881?text=${encodeURIComponent(message)}`;
                       window.open(whatsappUrl, '_blank');
@@ -475,6 +484,9 @@ const Programs = () => {
                   <a 
                     href="/prse.pdf" 
                     download="PRSE_Curriculum.pdf"
+                    onClick={() => {
+                      trackEvent.curriculumDownload('PRSE College Partnership Program');
+                    }}
                     className="flex-1 border border-primary-600 text-primary-600 py-3 px-6 rounded-lg font-medium hover:bg-primary-50 transition-colors text-center inline-block"
                   >
                     Download Curriculum

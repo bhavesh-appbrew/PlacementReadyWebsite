@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Minus, HelpCircle } from 'lucide-react'
 import { useState } from 'react'
+import { trackEvent } from '@/lib/analytics'
 
 const FAQ = () => {
   const [openFAQ, setOpenFAQ] = useState<number | null>(0)
@@ -59,6 +60,10 @@ const FAQ = () => {
   ]
 
   const toggleFAQ = (index: number) => {
+    // Track FAQ interaction
+    if (openFAQ !== index) {
+      trackEvent.faqExpand(faqs[index].question);
+    }
     setOpenFAQ(openFAQ === index ? null : index)
   }
 
@@ -171,6 +176,10 @@ const FAQ = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
                 onClick={() => {
+                  // Track consultation click from FAQ
+                  trackEvent.consultationClick('faq');
+                  trackEvent.whatsappClick('consultation', 'faq');
+                  
                   const message = `Hi, I have some questions about the placement readiness programs. Can we schedule a consultation?`;
                   const whatsappUrl = `https://wa.me/919915378881?text=${encodeURIComponent(message)}`;
                   window.open(whatsappUrl, '_blank');
